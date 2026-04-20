@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Muebles Simón — Carpintería a medida en Ushuaia</title>
+  <meta name="description" content="Fabricamos e instalamos muebles a medida en Ushuaia. Cocinas, placares, muebles flotantes y panelados de madera. 40 años de trayectoria."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --negro:      #111110;
+      --carbon:     #222220;
+      --gris-medio: #5C5B58;
+      --gris-claro: #9C9B98;
+      --arena:      #F0EBE1;
+      --blanco:     #FAFAF8;
+      --madera:     #B87C4C;
+      --madera-clr: #D4A574;
+      --wa:         #25D366;
+      --wa-hover:   #1EBE5A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--blanco);
+      color: var(--negro);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    p { max-width: 62ch; }
+
+    /* ── TIPOGRAFÍA ── */
+    .t-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      text-transform: uppercase;
+    }
+    .t-h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-transform: uppercase;
+    }
+    .t-h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .t-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    @media (max-width: 600px) { .wrap { padding: 0 20px; } }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: var(--negro);
+      padding: 0 32px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .nav-logo span { color: var(--madera-clr); }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--wa);
+      color: #fff !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      padding: 8px 16px;
+      border-radius: 4px;
+      letter-spacing: 0.06em !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--wa-hover) !important; color: #fff !important; }
+    @media (max-width: 680px) {
+      .nav-links .hide-mob { display: none; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding-bottom: 64px;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.85) 0%,
+        rgba(0,0,0,0.4) 50%,
+        rgba(0,0,0,0.15) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 48px;
+    }
+    .hero-eyebrow {
+      color: var(--madera-clr);
+      margin-bottom: 20px;
+    }
+    .hero-title { color: #fff; margin-bottom: 28px; }
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.7);
+      max-width: 50ch;
+      margin-bottom: 36px;
+      line-height: 1.55;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 600px) {
+      .hero-content { padding: 0 20px; }
+      .hero-title { font-size: clamp(3rem, 12vw, 5rem); }
+    }
+
+    /* ── BOTONES ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 600; font-size: 0.9rem;
+      padding: 13px 24px; border-radius: 4px;
+      transition: all 0.2s; cursor: pointer; border: none;
+      letter-spacing: 0.04em;
+    }
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+    .btn-dark { background: var(--negro); color: #fff; }
+    .btn-dark:hover { background: var(--carbon); }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--madera);
+      padding: 20px 32px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .strip-item {
+      display: flex; align-items: center; gap: 10px;
+      color: #fff;
+    }
+    .strip-item .t-label { font-size: 0.75rem; opacity: 0.8; }
+    .strip-item strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .strip-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+
+    /* ── SECCIÓN BASE ── */
+    .section { padding: 96px 0; }
+    .section-light { background: var(--blanco); }
+    .section-arena { background: var(--arena); }
+    .section-dark { background: var(--negro); color: #fff; }
+    .section-carbon { background: var(--carbon); color: #fff; }
+
+    /* ── GALERÍA ── */
+    #galeria { padding: 0; }
+    .galeria-header { padding: 80px 0 48px; }
+    .galeria-header .t-label { color: var(--gris-claro); margin-bottom: 12px; }
+
+    .foto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 4px;
+    }
+    .foto-grid .foto { overflow: hidden; }
+    .foto-grid .foto img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .foto-grid .foto:hover img { transform: scale(1.03); }
+
+    .foto-grid .foto-grande {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+    .foto-grid .foto-tall {
+      grid-row: span 2;
+      aspect-ratio: unset;
+    }
+    .foto-grid .foto-sq { aspect-ratio: 1; }
+    .foto-grid .foto-wide {
+      grid-column: span 2;
+      aspect-ratio: 16/7;
+    }
+
+    @media (max-width: 720px) {
+      .foto-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .foto-grid .foto-grande { grid-column: span 2; aspect-ratio: 4/3; }
+      .foto-grid .foto-tall { grid-row: span 1; aspect-ratio: 1; }
+      .foto-grid .foto-wide { grid-column: span 2; aspect-ratio: 4/3; }
+    }
+
+    /* ── FOTO CAPTION ── */
+    .foto-wrap { position: relative; overflow: hidden; }
+    .foto-wrap figcaption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: rgba(255,255,255,0.85);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 24px 16px 12px;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    .foto-wrap:hover figcaption { transform: translateY(0); }
+
+    /* ── SERVICIOS ── */
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    @media (max-width: 720px) { .servicios-grid { grid-template-columns: 1fr; } }
+
+    .servicio-card {
+      padding: 56px 48px;
+      border-right: 1px solid rgba(0,0,0,0.1);
+    }
+    .servicio-card:last-child { border-right: none; }
+    @media (max-width: 720px) {
+      .servicio-card { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.1); padding: 40px 24px; }
+      .servicio-card:last-child { border-bottom: none; }
+    }
+    .servicio-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 4rem; font-weight: 800;
+      color: rgba(0,0,0,0.06);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .servicio-card .t-label { color: var(--madera); margin-bottom: 16px; }
+    .servicio-card .t-h3 { margin-bottom: 16px; }
+    .servicio-card p { color: var(--gris-medio); font-size: 0.95rem; margin-bottom: 28px; }
+    .servicio-lista { list-style: none; margin-bottom: 36px; }
+    .servicio-lista li {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      font-size: 0.92rem;
+      color: var(--negro);
+      display: flex; gap: 10px; align-items: baseline;
+    }
+    .servicio-lista li::before { content: "→"; color: var(--madera); font-weight: 700; flex-shrink: 0; }
+
+    /* ── SPLIT SECTION ── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+    .split-img { overflow: hidden; }
+    .split-img img { width: 100%; height: 100%; object-fit: cover; }
+    .split-body {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 72px 56px;
+    }
+    @media (max-width: 860px) {
+      .split-img { min-height: 300px; }
+      .split-body { padding: 48px 24px; }
+    }
+    .split-body .t-label { margin-bottom: 14px; }
+    .split-body .t-h2 { margin-bottom: 24px; }
+    .split-body p { margin-bottom: 16px; line-height: 1.65; }
+    .split-body .stat-row {
+      display: flex; gap: 40px; margin: 32px 0 40px; flex-wrap: wrap;
+    }
+    .stat { }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 2.8rem;
+      line-height: 1; color: var(--madera);
+    }
+    .stat-desc { font-size: 0.82rem; color: var(--gris-claro); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── QUIENES SOMOS ── */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    @media (max-width: 860px) { .bio-grid { grid-template-columns: 1fr; } }
+    .bio-img-col { overflow: hidden; min-height: 500px; }
+    .bio-img-col img { width: 100%; height: 100%; object-fit: cover; }
+    .bio-text-col {
+      padding: 72px 56px;
+      background: var(--negro);
+      color: #fff;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    @media (max-width: 860px) { .bio-text-col { padding: 48px 24px; } }
+    .bio-text-col .t-label { color: var(--madera-clr); margin-bottom: 14px; }
+    .bio-text-col .t-h2 { color: #fff; margin-bottom: 24px; }
+    .bio-text-col p { color: rgba(255,255,255,0.68); margin-bottom: 16px; font-size: 0.95rem; line-height: 1.7; max-width: 100%; }
+    .bio-badges {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+    }
+    .bio-badge {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 6px 12px; border-radius: 3px;
+    }
+
+    /* ── PROCESO ── */
+    .proceso-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid rgba(0,0,0,0.1);
+      margin-top: 48px;
+    }
+    @media (max-width: 720px) { .proceso-steps { grid-template-columns: 1fr; } }
+    .paso-card {
+      padding: 48px 40px;
+      border-right: 1px solid rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .paso-card:last-child { border-right: none; }
+    @media (max-width: 720px) { .paso-card { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.1); padding: 36px 24px; } }
+    .paso-n {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 5rem;
+      color: rgba(0,0,0,0.05);
+      line-height: 1; margin-bottom: 12px;
+    }
+    .paso-card .t-h3 { margin-bottom: 12px; }
+    .paso-card p { color: var(--gris-medio); font-size: 0.92rem; max-width: 100%; }
+
+    /* ── DIFERENCIAL ── */
+    .tabla-wrap { overflow-x: auto; margin-top: 48px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead th {
+      background: var(--negro); color: #fff;
+      padding: 14px 20px; text-align: left;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1rem; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    thead th.col-hl { background: var(--madera); }
+    td {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      vertical-align: top; color: var(--gris-medio);
+    }
+    td.col-hl {
+      background: rgba(184,124,76,0.06);
+      color: var(--negro); font-weight: 500;
+    }
+    td.no { color: #ccc; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+    tr:nth-child(even) td.col-hl { background: rgba(184,124,76,0.09); }
+    td:first-child { font-weight: 600; color: var(--negro); }
+
+    /* ── FAQ ── */
+    .faq-wrap { max-width: 760px; margin-top: 48px; }
+    details {
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    details:first-child { border-top: 1px solid rgba(0,0,0,0.1); }
+    summary {
+      list-style: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 20px 0;
+      font-weight: 600; font-size: 0.98rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+"; font-size: 1.5rem; font-weight: 300;
+      color: var(--madera); flex-shrink: 0; line-height: 1;
+    }
+    details[open] summary::after { content: "−"; }
+    .faq-resp {
+      padding-bottom: 20px;
+      color: var(--gris-medio); font-size: 0.93rem; line-height: 1.7;
+      max-width: 60ch;
+    }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      background: var(--negro);
+      padding: 120px 32px;
+      text-align: center;
+    }
+    #cta-final .t-label { color: var(--madera-clr); margin-bottom: 20px; }
+    #cta-final .t-display { color: #fff; margin-bottom: 24px; }
+    #cta-final p {
+      color: rgba(255,255,255,0.55); font-size: 1rem;
+      margin: 0 auto 40px; max-width: 48ch;
+    }
+    #cta-final .btn-wa { font-size: 1rem; padding: 16px 32px; }
+    #cta-final .nota {
+      margin-top: 16px; font-size: 0.82rem;
+      color: rgba(255,255,255,0.3); letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0A0A09;
+      padding: 48px 32px;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .foot-brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      color: #fff; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .foot-brand span { color: var(--madera-clr); }
+    .foot-brand small {
+      display: block; font-size: 0.75rem; font-weight: 400;
+      color: rgba(255,255,255,0.3); letter-spacing: 0.1em;
+      margin-top: 4px; text-transform: uppercase;
+    }
+    .foot-col { }
+    .foot-col .t-label { color: rgba(255,255,255,0.3); margin-bottom: 12px; }
+    .foot-col a, .foot-col p {
+      font-size: 0.88rem; color: rgba(255,255,255,0.55);
+      line-height: 1.9;
+    }
+    .foot-col a:hover { color: #fff; }
+    .foot-bottom {
+      width: 100%;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px; margin-top: 8px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .foot-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.2); max-width: 100%; }
+
+    /* ── WA FLOTANTE ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 500;
+      background: var(--wa); color: #fff;
+      border-radius: 50px; padding: 13px 22px 13px 16px;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 0.88rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,211,102,0.45); }
+    .wa-float svg { width: 22px; height: 22px; }
+    @media (max-width: 480px) {
+      .wa-float span { display: none; }
+      .wa-float { padding: 15px; border-radius: 50%; }
+    }
+
+    /* ── UTILS ── */
+    .mt-sm { margin-top: 12px; }
+    .mt-md { margin-top: 28px; }
+    .mt-lg { margin-top: 48px; }
+    .text-muted { color: var(--gris-claro); font-size: 0.85rem; }
+    .spacer { padding-top: 64px; }
+
+    /* SVG WA inline */
+    .wa-svg { width: 20px; height: 20px; fill: currentColor; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Muebles <span>Simón</span></a>
+  <div class="nav-links">
+    <a href="#galeria" class="hide-mob">Trabajos</a>
+    <a href="#servicios" class="hide-mob">Servicios</a>
+    <a href="#nosotros" class="hide-mob">Nosotros</a>
+    <a href="https://wa.me/5492901584885?text=Hola%2C%20quiero%20pedir%20un%20presupuesto" target="_blank" rel="noopener" class="nav-cta">
+      <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Pedir presupuesto
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <img
+    class="hero-img"
+    src="../../sistema/trabajos/los cauquenes/WhatsApp Image 2026-04-19 at 8.51.08 PM (1).jpeg"
+    alt="Mueble flotante a medida fabricado por Muebles Simón, Ushuaia"
+    onerror="this.src='../../sistema/trabajos/los cauquenes/WhatsApp Image 2026-04-19 at 8.51.08 PM.jpeg'"
+  />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="t-label hero-eyebrow">Ushuaia · Tierra del Fuego</p>
+    <h1 class="t-display hero-title">
+      Carpintería<br>a medida.
+    </h1>
+    <p class="hero-sub">
+      Fabricamos e instalamos muebles de madera desde cero. Cocinas, muebles flotantes, placares y panelados. También armamos muebles de paquete.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5492901584885?text=Hola%2C%20quiero%20pedir%20un%20presupuesto" class="btn btn-wa" target="_blank" rel="noopener">
+        <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir presupuesto
+      </a>
+      <a href="#galeria" class="btn btn-outline">Ver trabajos</a>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP DE CREDENCIALES -->
+<div class="strip">
+  <div class="strip-item">
+    <strong>+40 años</strong>
+    <span class="t-label">de trayectoria</span>
+  </div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">
+    <strong>Hoteles Las Hayas y Arakur</strong>
+    <span class="t-label">trabajos de referencia</span>
+  </div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">
+    <strong>Ushuaia</strong>
+    <span class="t-label">cobertura completa</span>
+  </div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">
+    <strong>Garantía</strong>
+    <span class="t-label">de resultado</span>
+  </div>
+</div>
+
+<!-- GALERÍA -->
+<section id="galeria" class="section-light">
+  <div class="wrap galeria-header">
+    <p class="t-label">Trabajos realizados</p>
+    <h2 class="t-h2">Lo que fabricamos<br>habla por nosotros.</h2>
+  </div>
+
+  <div class="foto-grid">
+    <!-- Fila 1: grande (2 cols) + cuadrado -->
+    <figure class="foto foto-grande foto-wrap">
+      <img
+        src="../../sistema/trabajos/los cauquenes/WhatsApp Image 2026-04-19 at 8.51.08 PM.jpeg"
+        alt="Mueble flotante en nogal con cajones, Los Cauquenes, Ushuaia"
+        loading="lazy"
+      />
+      <figcaption>Credenza flotante en nogal · Los Cauquenes</figcaption>
+    </figure>
+    <figure class="foto foto-sq foto-wrap">
+      <img
+        src="../../sistema/trabajos/varios/WhatsApp Image 2026-04-19 at 9.00.43 PM.jpeg"
+        alt="Panelado de listones de madera, batten wall"
+        loading="lazy"
+      />
+      <figcaption>Panelado batten wall en madera</figcaption>
+    </figure>
+
+    <!-- Fila 2: cuadrado + cuadrado + cuadrado -->
+    <figure class="foto foto-sq foto-wrap">
+      <img
+        src="../../sistema/trabajos/varios/WhatsApp Image 2026-04-19 at 9.00.41 PM.jpeg"
+        alt="Cocina a medida en madera con mesada de granito"
+        loading="lazy"
+      />
+      <figcaption>Cocina clásica a medida · mesada granito</figcaption>
+    </figure>
+    <figure class="foto foto-sq foto-wrap">
+      <img
+        src="../../sistema/trabajos/varios/WhatsApp Image 2026-04-19 at 9.00.44 PM.jpeg"
+        alt="Cama a medida con cajones de almacenamiento"
+        loading="lazy"
+      />
+      <figcaption>Cama a medida con cajones</figcaption>
+    </figure>
+    <figure class="foto foto-sq foto-wrap">
+      <img
+        src="../../sistema/trabajos/varios/WhatsApp Image 2026-04-19 at 9.00.42 PM.jpeg"
+        alt="Cocina en proceso de fabricación en taller"
+        loading="lazy"
+      />
+      <figcaption>Cocina en taller · madera natural</figcaption>
+    </figure>
+
+    <!-- Fila 3: proceso + wide (2 cols) -->
+    <figure class="foto foto-sq foto-wrap">
+      <img
+        src="../../sistema/trabajos/los cauquenes/WhatsApp Image 2026-04-19 at 8.51.07 PM.jpeg"
+        alt="Medición con nivel láser para instalación precisa"
+        loading="lazy"
+      />
+      <figcaption>Medición con nivel láser · precisión de instalación</figcaption>
+    </figure>
+    <figure class="foto foto-wide foto-wrap">
+      <img
+        src="../../sistema/trabajos/varios/WhatsApp Image 2026-04-19 at 9.00.43 PM (1).jpeg"
+        alt="Revestimiento de madera y placas para paredes"
+        loading="lazy"
+        onerror="this.src='../../sistema/trabajos/varios/WhatsApp Image 2026-04-19 at 9.00.43 PM.jpeg'"
+      />
+      <figcaption>Revestimiento y panelado de madera</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap" style="padding-top:40px; padding-bottom:48px;">
+    <a href="https://wa.me/5492901584885?text=Hola%2C%20quiero%20ver%20m%C3%A1s%20fotos%20de%20los%20trabajos" class="btn btn-dark" target="_blank" rel="noopener">
+      Ver más trabajos por WhatsApp →
+    </a>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="section-arena">
+  <div class="wrap" style="padding-bottom:0;">
+    <p class="t-label" style="color:var(--gris-claro); margin-bottom:12px;">Servicios</p>
+    <h2 class="t-h2">Dos cosas hacemos bien.</h2>
+  </div>
+  <div class="wrap" style="padding-top:40px;">
+    <div class="servicios-grid">
+      <!-- A MEDIDA -->
+      <div class="servicio-card">
+        <div class="servicio-num">01</div>
+        <p class="t-label">Muebles a medida</p>
+        <h3 class="t-h3">Fabricamos el mueble que tu espacio necesita.</h3>
+        <p>Si el mueble que buscás no entra, no existe o no se adapta, lo fabricamos. Diseño, fabricación en taller e instalación. Terminación prolija desde el primer día.</p>
+        <ul class="servicio-lista">
+          <li>Cocinas completas — diseño, fabricación e instalación</li>
+          <li>Muebles flotantes — credenzas, aparadores, bajo mesadas</li>
+          <li>Placares y organizadores a medida</li>
+          <li>Panelados de madera para paredes (batten wall, listones)</li>
+          <li>Escritorios, mesas, repisas y bibliotecas</li>
+          <li>Reparación y restauración de muebles</li>
+        </ul>
+        <a href="https://wa.me/5492901584885?text=Hola%2C%20necesito%20un%20mueble%20a%20medida" class="btn btn-dark" target="_blank" rel="noopener">
+          Pedir presupuesto →
+        </a>
+        <p class="text-muted mt-sm">Mandá foto del espacio o medidas aproximadas.</p>
+      </div>
+      <!-- PAQUETE -->
+      <div class="servicio-card" style="background:#fff;">
+        <div class="servicio-num">02</div>
+        <p class="t-label" style="color:var(--wa);">Armado de paquete</p>
+        <h3 class="t-h3">Compraste el mueble. Nosotros lo dejamos listo.</h3>
+        <p>IKEA, Easy, Sodimac. Conocemos esas instrucciones mejor que nadie. Herramientas profesionales incluidas. Sin que vos toques un tornillo.</p>
+        <ul class="servicio-lista">
+          <li>Placares y roperos (PAX, BRIMNES y similares)</li>
+          <li>Mesas, estructuras de cama, sillones</li>
+          <li>Muebles de cocina y baño de paquete</li>
+          <li>Estanterías, módulos y bibliotecas</li>
+          <li>Instalación de herrajes, rieles y correderas</li>
+        </ul>
+        <a href="https://wa.me/5492901584885?text=Hola%2C%20necesito%20armar%20un%20mueble%20de%20paquete" class="btn btn-wa" target="_blank" rel="noopener">
+          <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Pedir presupuesto
+        </a>
+        <p class="text-muted mt-sm">Foto de la caja es suficiente. Cotizamos hoy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section id="nosotros">
+  <div class="bio-grid">
+    <div class="bio-img-col">
+      <img
+        src="../../sistema/trabajos/varios/WhatsApp Image 2026-04-19 at 9.00.42 PM.jpeg"
+        alt="Taller de carpintería Muebles Simón, fabricación a medida en Ushuaia"
+        loading="lazy"
+      />
+    </div>
+    <div class="bio-text-col">
+      <p class="t-label">Quiénes somos</p>
+      <h2 class="t-h2">Más de 40 años<br>de oficio.</h2>
+      <p>Muebles Simón es el trabajo de José Alberto Simón, carpintero con más de 40 años de trayectoria en fabricación, montaje e instalación de mobiliario de madera en Ushuaia y Tierra del Fuego.</p>
+      <p>Se formó con maestros muebleros en Punta Alta, Buenos Aires, y desde 2011 trabaja en Ushuaia ejecutando proyectos residenciales y comerciales de alta complejidad — incluyendo ambientaciones de lujo para los hoteles Las Hayas y Arakur, y el Shopping Paseo del Fuego.</p>
+      <p>Especialista en lectura de planos, herrajes de precisión y optimización de materiales. Cada trabajo es medido, fabricado e instalado con las herramientas y el criterio que da la experiencia real.</p>
+      <div class="bio-badges">
+        <span class="bio-badge">Carpintero Especialista</span>
+        <span class="bio-badge">Oficial Múltiple</span>
+        <span class="bio-badge">Hotel Las Hayas</span>
+        <span class="bio-badge">Hotel Arakur</span>
+        <span class="bio-badge">Shopping Paseo del Fuego</span>
+        <span class="bio-badge">+40 años de experiencia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section section-light">
+  <div class="wrap">
+    <p class="t-label" style="color:var(--gris-claro); margin-bottom:12px;">Cómo trabajamos</p>
+    <h2 class="t-h2">Simple. Tres pasos.</h2>
+
+    <div class="proceso-steps">
+      <div class="paso-card">
+        <div class="paso-n">01</div>
+        <h3 class="t-h3">Nos contás qué necesitás</h3>
+        <p>Mandá foto del espacio, medidas aproximadas o descripción por WhatsApp. Sin formularios, sin esperas. Para muebles a medida también podemos agendar visita de medición sin cargo.</p>
+      </div>
+      <div class="paso-card">
+        <div class="paso-n">02</div>
+        <h3 class="t-h3">Recibís el presupuesto</h3>
+        <p>Te enviamos precio y disponibilidad el mismo día. Sin vueltas. Si lo aprobás, arrancamos: para paquete coordinamos turno; para muebles a medida empezamos diseño y fabricación en taller.</p>
+      </div>
+      <div class="paso-card" style="border-right:none;">
+        <div class="paso-n">03</div>
+        <h3 class="t-h3">Instalamos y terminamos</h3>
+        <p>Llegamos, armamos o instalamos, nivelamos y limpiamos. Nos llevamos el embalaje. El mueble queda en su lugar, listo para usar. Si algo no quedó bien, volvemos sin costo.</p>
+      </div>
+    </div>
+
+    <div class="mt-lg">
+      <a href="https://wa.me/5492901584885?text=Hola%2C%20quiero%20pedir%20un%20presupuesto" class="btn btn-wa" target="_blank" rel="noopener">
+        <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Arrancar por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAL (split con imagen) -->
+<section class="split">
+  <div class="split-img">
+    <img
+      src="../../sistema/trabajos/los cauquenes/WhatsApp Image 2026-04-19 at 8.51.08 PM (2).jpeg"
+      alt="Detalle de carpintería a medida, Muebles Simón"
+      loading="lazy"
+      onerror="this.src='../../sistema/trabajos/los cauquenes/WhatsApp Image 2026-04-19 at 8.51.08 PM.jpeg'"
+    />
+  </div>
+  <div class="split-body section-arena">
+    <p class="t-label" style="color:var(--gris-claro);">Por qué Muebles Simón</p>
+    <h2 class="t-h2">La diferencia está en el oficio.</h2>
+    <p style="color:var(--gris-medio);">No somos un servicio genérico de mantenimiento del hogar. Somos un taller de carpintería. Fabricamos desde la madera, instalamos con nivel láser y garantizamos el resultado.</p>
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Hacerlo solo</th>
+            <th class="col-hl">Muebles Simón</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Herramientas</td>
+            <td class="no">Las tenés que tener</td>
+            <td class="col-hl">Profesionales, incluidas</td>
+          </tr>
+          <tr>
+            <td>Resultado</td>
+            <td class="no">Depende de cómo salga</td>
+            <td class="col-hl">Garantizado</td>
+          </tr>
+          <tr>
+            <td>Tiempo</td>
+            <td class="no">4–8 horas o más</td>
+            <td class="col-hl">El mismo día o el siguiente</td>
+          </tr>
+          <tr>
+            <td>Muebles a medida</td>
+            <td class="no">No es posible</td>
+            <td class="col-hl">Es lo que hacemos</td>
+          </tr>
+          <tr>
+            <td>Si algo sale mal</td>
+            <td class="no">Tu problema</td>
+            <td class="col-hl">Volvemos sin cargo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-light">
+  <div class="wrap">
+    <p class="t-label" style="color:var(--gris-claro); margin-bottom:12px;">Preguntas frecuentes</p>
+    <h2 class="t-h2">Lo que más nos preguntan.</h2>
+    <div class="faq-wrap">
+      <details open>
+        <summary>¿Cuánto cuesta?</summary>
+        <p class="faq-resp">Depende del trabajo. Cada mueble a medida es distinto, y el armado de paquete varía según el modelo y la cantidad de piezas.<br><br>Lo que sí es fijo: el presupuesto es sin cargo y lo recibís el mismo día. Mandá foto o descripción por WhatsApp y te cotizamos en horas. Sin compromiso.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tarda un mueble a medida?</summary>
+        <p class="faq-resp">Depende de la complejidad. Una credenza o mueble flotante puede estar lista en 1–2 semanas. Una cocina completa lleva entre 3 y 4 semanas. Te damos fecha estimada en el presupuesto para que puedas planificarte.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tarda el armado de un mueble de paquete?</summary>
+        <p class="faq-resp">La mayoría se resuelven en el día. Un placard PAX de 2 puertas: entre 60 y 90 minutos. Una cocina de paquete: medio día. Te damos el estimado cuando cotizamos.</p>
+      </details>
+      <details>
+        <summary>¿Trabajan en toda Ushuaia?</summary>
+        <p class="faq-resp">Sí, cubrimos toda la ciudad de Ushuaia y Tierra del Fuego. Si tenés dudas sobre tu zona, consultanos antes y te confirmamos en el momento.</p>
+      </details>
+      <details>
+        <summary>¿Qué materiales usan?</summary>
+        <p class="faq-resp">Madera maciza, melamina de alta presión, MDF y terminaciones en madera natural como nogal, pino y roble, según el proyecto. Usamos herrajes de cierre suave, rieles de extensión total y accesorios de calidad que duran.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si algo no queda bien?</summary>
+        <p class="faq-resp">Volvemos y lo corregimos. Sin cargo. El trabajo está terminado cuando vos estás conforme con el resultado. No cobramos visitas de corrección.</p>
+      </details>
+      <details>
+        <summary>¿Necesito tener herramientas o preparar algo?</summary>
+        <p class="faq-resp">No necesitás nada. Llegamos con todo lo que hace falta, incluyendo nivel láser para instalaciones. Lo único que necesitamos es acceso al espacio donde va el mueble.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <p class="t-label">Ushuaia · Tierra del Fuego</p>
+  <h2 class="t-display">Empezá<br>hoy.</h2>
+  <p>No hace falta tener todo definido. Con una foto del espacio o una descripción del trabajo, ya podemos darte un presupuesto orientativo.</p>
+  <a href="https://wa.me/5492901584885?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20mueble" class="btn btn-wa" target="_blank" rel="noopener">
+    <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Pedir presupuesto por WhatsApp
+  </a>
+  <p class="nota">Sin cargo · Sin compromiso · Respondemos el mismo día</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">
+    Muebles <span>Simón</span>
+    <small>Carpintería a medida · Ushuaia</small>
+  </div>
+  <div class="foot-col">
+    <p class="t-label">Contacto</p>
+    <a href="https://wa.me/5492901584885" target="_blank" rel="noopener">WhatsApp: 2901 584885</a>
+    <a href="mailto:albertotatysimon@hotmail.com">albertotatysimon@hotmail.com</a>
+    <p>Río Grande 43, Ushuaia, Tierra del Fuego</p>
+  </div>
+  <div class="foot-col">
+    <p class="t-label">Servicios</p>
+    <a href="#servicios">Muebles a medida</a>
+    <a href="#servicios">Armado de paquete</a>
+    <a href="#nosotros">Quiénes somos</a>
+  </div>
+  <div class="foot-col">
+    <p class="t-label">Horario</p>
+    <p>Lunes a sábado</p>
+    <p>Consultas por WhatsApp.</p>
+    <p>Respondemos el mismo día.</p>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Muebles Simón · Ushuaia, Tierra del Fuego</p>
+    <p>José Alberto Simón · Carpintero Especialista / Oficial Múltiple</p>
+  </div>
+</footer>
+
+<!-- WA FLOTANTE -->
+<a href="https://wa.me/5492901584885?text=Hola%2C%20quiero%20pedir%20un%20presupuesto" class="wa-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Pedir presupuesto</span>
+</a>
+
+</body>
+</html>
